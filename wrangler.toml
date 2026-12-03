@@ -1,0 +1,17 @@
+name = "viralize-vendas"
+main = "src/worker.js"
+compatibility_date = "2026-12-02"
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+[ai]
+binding = "AI"
+[[durable_objects.bindings]]
+name = "SALES_QUOTA"
+class_name = "SalesQuota"
+[[migrations]]
+tag = "sales-v1"
+new_sqlite_classes = ["SalesQuota"]
+[vars]
+GLOBAL_AI_LIMIT = "400"
